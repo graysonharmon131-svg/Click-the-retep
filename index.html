@@ -1,0 +1,52 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title>
+            Retep Clicker
+        </title>
+        <style>
+            body {
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: large;
+                background-color: darkgray;
+            }
+        </style>
+        <body>
+            <header>
+                <h1>
+                    Click the Retep
+                </h1>
+            </header>
+            <p>
+                <h2>
+                    You have clicked Retep <span id="count-display">0</span> times.
+                </h2>
+            </p>
+            <p>
+                <button id="retep-btn"><img src="https://static.wikia.nocookie.net/villains/images/3/33/Retep.png/revision/latest/thumbnail/width/360/height/360?cb=20230624040347" alt="retep">></button>
+            </p>
+
+            <audio id="bg-music" loop autoplay>
+                <source src="retep.wav" type="audio/mpeg">
+            </audio>
+
+            <script>
+                let count = 0;
+
+                const countDisplay = document.getElementById("count-display");
+                const button = document.getElementById("retep-btn");
+                const clickSound = new Audio("retep.wav");
+
+                button.addEventListener("click", function() {
+                    count++;
+                    countDisplay.textContent = count;
+                    clickSound.currentTime = 0;
+                    clickSound.play();
+                });
+
+            </script>
+            
+        </body>
+
+    </head>
+</html>
